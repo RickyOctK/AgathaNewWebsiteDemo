@@ -1,0 +1,44 @@
+[
+  {
+    "id": 30193,
+    "name": "Pendidikan",
+    "slug": "pendidikan",
+    "count": 19
+  },
+  {
+    "id": 31272,
+    "name": "Kesehatan",
+    "slug": "kesehatan",
+    "count": 17
+  },
+  {
+    "id": 53033,
+    "name": "Ekonomi",
+    "slug": "ekonomi",
+    "count": 49
+  },
+  {
+    "id": 70828,
+    "name": "Lingkungan Hidup",
+    "slug": "lingkungan-hidup",
+    "count": 4
+  },
+  {
+    "id": 262270,
+    "name": "Perempuan",
+    "slug": "perempuan",
+    "count": 15
+  },
+  {
+    "id": 2410093,
+    "name": "Berita & Kegiatan",
+    "slug": "berita-kegiatan",
+    "count": 88
+  },
+  {
+    "id": 2410100,
+    "name": "Download & Materi",
+    "slug": "download-materi",
+    "count": 2
+  }
+]

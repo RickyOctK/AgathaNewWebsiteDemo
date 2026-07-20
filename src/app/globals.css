@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-red: #C62828;
+  --color-brand-dark-red: #8B0000;
+  --color-brand-navy: #1B1B2F;
+  --color-brand-cream: #FAF7F2;
+  --color-brand-gold: #D4A853;
+  --color-brand-charcoal: #2D2D2D;
+  --font-heading: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: Inter, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply font-body text-brand-charcoal bg-brand-cream antialiased; }
+  h1, h2, h3, h4, h5, h6 { @apply font-heading; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-block px-8 py-3 bg-brand-red text-white font-semibold rounded-lg
+           hover:bg-brand-dark-red transition-colors duration-300 text-center;
+  }
+  .btn-outline {
+    @apply inline-block px-8 py-3 border-2 border-white text-white font-semibold rounded-lg
+           hover:bg-white hover:text-brand-red transition-all duration-300 text-center;
+  }
+  .section-padding { @apply px-4 md:px-8 lg:px-16 py-16 md:py-24; }
+  .container-site { @apply max-w-[1440px] mx-auto; }
+  .card {
+    @apply bg-white rounded-xl shadow-[0_2px_16px_rgba(0,0,0,0.06)] overflow-hidden
+           transition-all duration-300 cursor-pointer;
+  }
+  .card:hover { @apply shadow-[0_8px_32px_rgba(0,0,0,0.10)] -translate-y-1; }
+  .card-image { @apply w-full aspect-video object-cover transition-transform duration-500; }
+  .card:hover .card-image { transform: scale(1.05); }
+  .hero-gradient { background: linear-gradient(135deg, #8B0000 0%, #C62828 50%, #8B0000 100%); }
+  .navy-gradient { background: linear-gradient(180deg, #1B1B2F 0%, #16213E 100%); }
+}
+
+/* ─── Article Content ─── */
+.article-content figure { @apply mx-auto my-8; }
+.article-content img { @apply mx-auto rounded-xl my-8; }
+.article-content .wp-block-image img { @apply mx-auto; }
+.article-content p { @apply text-justify; }
+
+/* ─── Scroll Reveal ─── */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.scroll-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Reading Progress Bar ─── */
+.reading-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #C62828, #8B0000);
+  z-index: 100;
+  width: 0%;
+  transition: width 0.15s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .scroll-reveal { opacity: 1; transform: none; transition: none; }
+}
