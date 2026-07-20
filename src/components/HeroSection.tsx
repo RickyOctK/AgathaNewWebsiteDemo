@@ -4,12 +4,12 @@ import { motion } from "framer-motion";
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-screen hero-gradient overflow-hidden flex items-center">
+    <section className="relative min-h-dvh hero-gradient overflow-hidden flex items-center">
       <div className="absolute inset-0 opacity-[0.04] pointer-events-none"
         style={{ backgroundImage: "url('/images/pattern-bg.svg')", backgroundSize: "200px", backgroundRepeat: "repeat" }} />
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-white/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="container-site mx-auto px-4 md:px-8 py-20 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div className="absolute top-0 right-0 w-[min(600px,80vw)] aspect-square bg-white/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="container-site mx-auto px-4 md:px-8 py-20 w-full max-w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center overflow-hidden">
           <motion.div initial={{ opacity: 0, x: -60 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }} className="order-2 lg:order-1">
             <div className="relative mx-auto w-64 h-80 md:w-80 md:h-[28rem] lg:w-full lg:h-[32rem] rounded-2xl overflow-hidden border-2 border-white/20 shadow-2xl">
               <div className="absolute inset-0 bg-gradient-to-t from-brand-dark-red/40 to-transparent z-10" />
